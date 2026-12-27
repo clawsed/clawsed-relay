@@ -52,7 +52,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.meta.outputs.version }}
-      tarball_sha256: ${{ steps.meta.outputs.tarball_sha256 }}
+      tarball_sha256: ${{ steps.hash.outputs.tarball_sha256 }}
     steps:
       - uses: actions/checkout@v4
         with:
