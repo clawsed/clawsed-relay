@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Opt every JavaScript action into the Node 24 runtime now. GitHub
+# force-migrates Node-20 actions to Node 24 on 2026-06-16; setting this
+# explicitly makes the migration deterministic instead of a surprise on
+# that date (the official opt-in from the deprecation notice).
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x, 22.x]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Syntax check every source + test file
+        run: npm run check
+      - name: Run test suite (parity + HPKE contracts)
+        run: npm test
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image (no-cache to catch Dockerfile drift)
+        run: docker build --no-cache -t clawsed-relay:ci .

@@ -1,0 +1,18 @@
+# Normalize every text file to LF in the repository AND on checkout,
+# on every platform, regardless of the cloner's core.autocrlf setting.
+#
+# Why this is load-bearing: the published SHA256SUMS lists a sha256 per
+# source/test file. Those hashes are computed over LF bytes (the bytes
+# committed + the bytes the Linux CI sees). Without this file, a clone
+# on Windows with the default core.autocrlf=true checks the files out
+# as CRLF, so EVERY source-file hash mismatches the published one and
+# `sha256sum -c SHA256SUMS` fails for a third-party verifier through no
+# fault of their own. `eol=lf` pins the working-tree bytes to LF so the
+# verify is platform-independent.
+* text=auto eol=lf
+
+# Binary assets git must never touch (none today, but future-proof).
+*.gz binary
+*.png binary
+*.jpg binary
+*.ico binary

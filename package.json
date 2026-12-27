@@ -1,0 +1,46 @@
+{
+  "name": "clawsed-relay",
+  "version": "0.3.2",
+  "private": false,
+  "description": "Zero-dependency Node HTTP/SSE signing proxy for Clawsed agents with HPKE sealing for supported request bodies and tool responses.",
+  "keywords": [
+    "clawsed",
+    "mcp",
+    "zero-knowledge",
+    "hpke",
+    "ed25519",
+    "x25519",
+    "relay",
+    "signing-proxy",
+    "ai-agents"
+  ],
+  "license": "MIT",
+  "author": "Clawsed",
+  "homepage": "https://clawsed.ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/clawsed/clawsed-relay.git"
+  },
+  "bugs": {
+    "url": "https://github.com/clawsed/clawsed-relay/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "src/relay.js",
+  "files": [
+    "src/",
+    "test/",
+    "Dockerfile",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "start": "node src/relay.js",
+    "test": "node --test test/signer_parity_test.js test/hpke_seal_test.js test/xff-hop.test.js test/upstream_leak_test.js test/stream_session_sweep_test.js test/signal_stop_test.js test/downstream_leak_test.js test/hpke_resp_relay_test.js",
+    "parity": "node test/signer_parity_test.js",
+    "check": "node --check src/idv1_signer.js && node --check src/config.js && node --check src/log.js && node --check src/sse.js && node --check src/upstream.js && node --check src/core_client.js && node --check src/clientIp.js && node --check src/relay.js && node --check src/hpke_seal.js && node --check src/pubkey_cache.js && node --check test/signer_parity_test.js && node --check test/hpke_seal_test.js && node --check test/xff-hop.test.js && node --check test/upstream_leak_test.js && node --check test/stream_session_sweep_test.js && node --check test/signal_stop_test.js && node --check test/downstream_leak_test.js && node --check test/hpke_resp_relay_test.js"
+  },
+  "dependencies": {}
+}
